@@ -8,7 +8,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.set("view engine", "ejs");
 
 // 🔗 Conexión a MongoDB Atlas
-const uri = "mongodb+srv://75050055:spiderman12@clustercertus.jn2owcd.mongodb.net/estudiantes?appName=ClusterCertus";
+const uri = process.env.MONGO_URI;
 
 mongoose.connect(uri)
     .then(() => console.log("✅ Mongo conectado"))
